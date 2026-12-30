@@ -8,7 +8,7 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink);min-height:44px
 button{cursor:pointer}select{width:100%}:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .soft{color:var(--soft);font-size:14px}.pri,[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul);font-weight:700}
-header{border-bottom:4px solid var(--vino);padding-top:env(safe-area-inset-top,0px)}header .w{display:flex;gap:12px;align-items:center;padding-block:12px}header img{border-radius:9px}header p{font-size:14px;color:var(--vino);font-weight:500}
+header{border-bottom:4px solid var(--vino);padding-top:env(safe-area-inset-top,0px)}header .w{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:10px}header h1{line-height:0}header img{height:58px;width:auto;max-width:100%}header p{flex:none;text-align:right;line-height:1.3;font-size:14px;color:var(--vino);font-weight:500}
 nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}nav .w{display:flex}
 nav a{flex:1;text-align:center;padding:9px 2px 8px;font-size:14px;color:var(--soft);text-decoration:none;border-top:3px solid transparent}nav a[aria-current]{color:var(--vino);border-color:var(--vino);font-weight:700}
 nav svg{display:block;margin:0 auto 2px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
