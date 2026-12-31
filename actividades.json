@@ -1,0 +1,218 @@
+{
+ "areas": [
+  {
+   "area": "Ciencias Naturales",
+   "color": "#7ccf86",
+   "asignaturas": [
+    "C. Naturales",
+    "Química",
+    "Física"
+   ],
+   "docentes": [
+    {
+     "nombre": "Andrea García",
+     "enlace": "https://biologia625.wixsite.com/biologia"
+    },
+    {
+     "nombre": "Natalia Gutiérrez",
+     "enlace": "https://bioquimrjc.wixsite.com/ciencias-naturales-r"
+    },
+    {
+     "nombre": "Andrés Vera",
+     "enlace": "https://bioprofeavera.wixsite.com/my-site-1"
+    },
+    {
+     "nombre": "Harvey Barcenas",
+     "enlace": "https://sites.google.com/view/harveylab"
+    },
+    {
+     "nombre": "Hernando García",
+     "enlace": "https://drive.google.com/drive/folders/1HcndjApSbEOqhXA4X_Bc0YAasGyD0FYP"
+    },
+    {
+     "nombre": "Jhonnattan Zapata",
+     "enlace": "https://drive.google.com/drive/folders/1--wHzLAAiuH1NkFGuR2X_d3W5410NPfS"
+    }
+   ]
+  },
+  {
+   "area": "Matemáticas",
+   "color": "#8db6fa",
+   "asignaturas": [
+    "Matemáticas"
+   ],
+   "docentes": [
+    {
+     "nombre": "Hernando García",
+     "enlace": "https://drive.google.com/drive/folders/1HcndjApSbEOqhXA4X_Bc0YAasGyD0FYP"
+    },
+    {
+     "nombre": "Mauricio Moreno",
+     "enlace": "https://drive.google.com/drive/folders/1bvzS3ukF7kccIfO30K4IZymLrzGGBFzB"
+    },
+    {
+     "nombre": "Cristian Rincón",
+     "enlace": "https://drive.google.com/drive/folders/1shwBV_oNdP31-FlF7pbyBcC1ufmSdYsu"
+    },
+    {
+     "nombre": "Héctor Escamilla",
+     "enlace": "https://hectorescamillamat.wixsite.com/2026"
+    },
+    {
+     "nombre": "René Villamizar",
+     "enlace": "https://drive.google.com/drive/folders/1SW5I5P6vHnb2rfeD3ab9l3JL-yzArZEM"
+    }
+   ]
+  },
+  {
+   "area": "Humanidades",
+   "color": "#f7aaa6",
+   "asignaturas": [
+    "Castellano",
+    "Inglés"
+   ],
+   "docentes": [
+    {
+     "nombre": "Leyda Perea",
+     "enlace": ""
+    },
+    {
+     "nombre": "Maided Sáenz",
+     "enlace": "https://humanidadesmsaenz.blogspot.com/"
+    },
+    {
+     "nombre": "Rut Montealegre",
+     "enlace": "https://drive.google.com/drive/folders/1P4eoHmKSRz_gNFqYvgoyF0ApAlYGfKoD"
+    },
+    {
+     "nombre": "Yenny Rodríguez",
+     "enlace": "https://drive.google.com/drive/folders/1ciZB-nrCiapupLG4MBmEfFDDTp0j_OED"
+    },
+    {
+     "nombre": "Catherine Tacha",
+     "enlace": "https://drive.google.com/drive/folders/1-iBD6zXI4TngdMAmrnjtotHr0WkZSjN_",
+     "asignatura": "Castellano"
+    },
+    {
+     "nombre": "Catherine Tacha",
+     "enlace": "https://drive.google.com/drive/folders/1RrOzeL1xOWAfehdwPAzMESEDRr5qcd8T",
+     "asignatura": "Inglés"
+    },
+    {
+     "nombre": "Freddy Segura",
+     "enlace": "https://areadehumanidadesjt.blogspot.com/"
+    },
+    {
+     "nombre": "Carlos Gómez",
+     "enlace": "https://drive.google.com/drive/folders/1aRBdk20tKtIjHplEt5vlFdkEhifoM7rv"
+    },
+    {
+     "nombre": "Lisseth Molina",
+     "enlace": "https://warriorofice90.wixstudio.com/englishlab"
+    }
+   ]
+  },
+  {
+   "area": "Ciencias Sociales",
+   "color": "#ffe169",
+   "asignaturas": [
+    "Sociales",
+    "Ética",
+    "Religión",
+    "Filosofía",
+    "Economía"
+   ],
+   "docentes": [
+    {
+     "nombre": "Gardenia Hoyos",
+     "enlace": "https://socialesenelrufino.blogspot.com/"
+    },
+    {
+     "nombre": "Andrea Ortiz",
+     "enlace": "https://drive.google.com/drive/folders/1Ub6GAq1iFELSO1NJMpPXnAB8TYQRPj-C"
+    },
+    {
+     "nombre": "Andrés Ospina",
+     "enlace": "https://caosgo26.wixsite.com/profe-carlos-andres"
+    },
+    {
+     "nombre": "Domingo Corzo",
+     "enlace": "https://drive.google.com/drive/folders/1itpd6aZQJVnqZtJ4bKx19vW9bUoLUrLN"
+    },
+    {
+     "nombre": "Nahirobi Talero",
+     "enlace": "https://drive.google.com/drive/folders/19r0u_QZL6AqAULJ1cv7ZUA6ZHYSBgo3u"
+    },
+    {
+     "nombre": "Rubén Darío Franco",
+     "enlace": "https://drive.google.com/drive/folders/1bn5fiHziOLZ6gDSrZ4stUV8ot3dWV1Xn"
+    },
+    {
+     "nombre": "Melquicedet Ruiz",
+     "enlace": "https://drive.google.com/drive/folders/1FPwSTLsBFFed6uYiqv5Xfx_A5qJdRnf-"
+    }
+   ]
+  },
+  {
+   "area": "Artes y Educación Física",
+   "color": "#dedee2",
+   "asignaturas": [
+    "Artes",
+    "EduFísica"
+   ],
+   "docentes": [
+    {
+     "nombre": "Marcela García",
+     "enlace": "https://salty-pansy-7ea.notion.site/M-SICA-2026-da54ed0e8f4040e4a6080e2610d9816b"
+    },
+    {
+     "nombre": "Diana Otavo",
+     "enlace": "https://drive.google.com/drive/folders/1kEYLb35c6zpa6TW5gUOHrqLwcx5tCs4t"
+    },
+    {
+     "nombre": "Otto Copete",
+     "enlace": "https://drive.google.com/drive/folders/1FeCUheAbVP0HM-5Hh1FcK4Su_PKbRqxw"
+    },
+    {
+     "nombre": "Hernando Díaz",
+     "enlace": "https://drive.google.com/drive/folders/14V-kV0halucC8HtQ7ajNEb8i-8nu-vA6"
+    }
+   ]
+  },
+  {
+   "area": "Tecnología",
+   "color": "#ceb3f0",
+   "asignaturas": [
+    "Tecnología"
+   ],
+   "docentes": [
+    {
+     "nombre": "Angélica Parra",
+     "enlace": "https://tecnologiarjc.wixsite.com/tecnologiarjc"
+    },
+    {
+     "nombre": "Jorge León",
+     "enlace": "https://elprofesorleon.wixsite.com/profeleonsed"
+    },
+    {
+     "nombre": "Carlos Tique",
+     "enlace": ""
+    }
+   ]
+  }
+ ],
+ "recursos": [
+  {
+   "titulo": "Actividades de preparación para la sustentación 2026",
+   "enlace": "https://rufinomasdigital.wixsite.com/rufinomasdigital/nivelaciones2026"
+  },
+  {
+   "titulo": "Prueba y mejora tus habilidades aritméticas",
+   "enlace": "https://hectorescamillamath.github.io/RufinoMathDigital/"
+  },
+  {
+   "titulo": "Simulacro UNAL",
+   "enlace": "https://uninscripciones.unal.edu.co/dipa/"
+  }
+ ]
+}

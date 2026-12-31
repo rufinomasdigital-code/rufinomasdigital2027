@@ -2,18 +2,19 @@
 /* ===== Ajustes que se pueden cambiar ===== */
 const HOJA = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHV5_YshqpsHYpznOcVbIJKqXV9dmayfJblTvQKlASTqOF0DNL4r8exJ_DryOsdd__UBgSYAKtzI-6/'; // hoja de horarios publicada en la web
 const PROXIMO = '1780361051';   // número (gid) de la pestaña «Próximo»
+const CALENDARIO = 'kpe2shfgplpu1vv1fkqh97knvc@group.calendar.google.com'; // calendario público «CRONOGRAMA RUFINO sede A JT»
 const CADA = 5;                 // minutos entre lecturas mientras la app está abierta
 const COL = { 'C. Naturales':'#bfe6a4', 'Química':'#7ccf86', 'Física':'#74cfc2', 'Matemáticas':'#8db6fa', 'Castellano':'#f7aaa6', 'Inglés':'#ea7f7c',
   'Sociales':'#ffe169', 'Ética':'#fff2b0', 'Religión':'#f3e08c', 'Filosofía':'#f9cb52', 'Economía':'#e5b534', 'Artes':'#dedee2', 'EduFísica':'#bfc1c9', 'Tecnología':'#ceb3f0' };
 const ENLACES = [
-  ['Documentos', [['Manual de Convivencia y SIEE 2025','https://drive.google.com/file/d/1Xt_BoKswd8VqieFoxptSRGgH_h2Fiqrl/view'],['Directorio de Protocolos 6.0','https://drive.google.com/file/d/1gduQEFeNt2MQHbNNuh7XEyzm9eCWBdW5/view'],['Protocolos de Atención Integral','https://drive.google.com/file/d/1MaRF5Sme4MROxmkNml9QyeD6wOQ6c7ok/view'],['Planes de estudio','https://drive.google.com/drive/folders/1Lfei5kLCCLweKYF7FK1XW2MX23KBKMD0'],['Comunicados rectorales 2026','https://drive.google.com/drive/folders/1wjq8BxnLf1Oi8TEuCdA_k98fITkL6mzW']]],
-  ['Para practicar', [['Habilidades aritméticas','https://hectorescamillamath.github.io/RufinoMathDigital/']]],
+  ['Documentos', [['Manual de Convivencia y SIEE 2025','https://drive.google.com/file/d/1Xt_BoKswd8VqieFoxptSRGgH_h2Fiqrl/view'],['Directorio de Protocolos 6.0','https://drive.google.com/file/d/1gduQEFeNt2MQHbNNuh7XEyzm9eCWBdW5/view'],['Protocolos de Atención Integral','https://drive.google.com/file/d/1MaRF5Sme4MROxmkNml9QyeD6wOQ6c7ok/view'],['Horario Media Técnica 2026','https://internoredpedu-my.sharepoint.com/:x:/g/personal/caaguirre_educacionbogota_edu_co/IQAvEeXQ9x5BTZeUfWsaRqTLATnsDNVRga_juyHtZx8WjNU?e=RmoD1V'],['Planes de estudio','https://drive.google.com/drive/folders/1Lfei5kLCCLweKYF7FK1XW2MX23KBKMD0'],['Comunicados rectorales 2026','https://drive.google.com/drive/folders/1wjq8BxnLf1Oi8TEuCdA_k98fITkL6mzW']]],
   ['Canales del colegio', [['WhatsApp','https://whatsapp.com/channel/0029VaKwPW9F6smsuGOSfX2T'],['Telegram','https://t.me/RufinoMasDigital'],['Facebook','https://www.facebook.com/RufinoDigital/'],['Instagram','https://www.instagram.com/rufinomasdigital/'],['YouTube','https://www.youtube.com/channel/UCeTThytDrclPNdwzYXqW4hw'],['X','https://twitter.com/Rufinodigital'],['Página actual','https://rufinomasdigital.wixsite.com/rufinomasdigital']]]];
 /* ========================================= */
 
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DIA = ['Lunes','Martes','Miércoles','Jueves','Viernes'], HOR = [['12:30','13:25'],['13:25','14:20'],['14:20','15:15'],['15:15','16:10'],['16:40','17:35'],['17:35','18:30']];
-const IC = { hoy:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', horarios:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', colegio:'<path d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/>' }, TAB = { hoy:'Hoy', horarios:'Horarios', colegio:'Colegio' };
+const IC = { colegio:'<path d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/>', hoy:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', horarios:'<path d="M3 5h18v15H3zM3 10h18M9 10v10M15 10v10"/>', calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>', actividades:'<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>' };
+const TAB = { colegio:'Colegio', hoy:'Hoy', horarios:'Horarios', calendario:'Calendario', actividades:'Actividades' }; // orden del menú
 const lee = (k, d) => { try { return JSON.parse(localStorage.getItem('rmd-' + k)) ?? d; } catch { return d; } }, pon = (k, v) => { try { localStorage.setItem('rmd-' + k, JSON.stringify(v)); } catch {} };
 const iso = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const fd = (s, o = { weekday:'long', day:'numeric', month:'long' }) => new Date(s + 'T12:00').toLocaleDateString('es-CO', o), may = x => x[0].toUpperCase() + x.slice(1);
@@ -23,9 +24,9 @@ const opt = (l, s) => l.map(x => { const [a, b] = Array.isArray(x) ? x : [x, x];
 const NM = m => m === 'EduFísica' ? 'Educación Física' : m, colO = t => /^Reunión de área/.test(t) ? '#fff' : /Refrigerios/.test(t) ? '#c2ff3d' : '#ffb35c';
 const hace = t => { if (!t) return ''; const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 2 ? 'hace un momento' : m < 60 ? `hace ${m} minutos` : 'el ' + new Date(t).toLocaleString('es-CO', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' }); };
 
-let H, NOVS = lee('nov', {}), lectura = lee('lectura', null), leyendo = false, falla = false, instalar = null;
-const S = { fd: iso(), h: horaYa(), quien: 'todos', modo: 'tabla', solo: false, tipo: 'curso', que: '', ...lee('vista2', {}) };
-const guarda = () => pon('vista2', { quien: S.quien, modo: S.modo, tipo: S.tipo, que: S.que });
+let H, NOVS = lee('nov', {}), lectura = lee('lectura', null), leyendo = false, falla = false, instalar = null, ACT = null;
+const S = { fd: iso(), h: horaYa(), quien: 'todos', actc: 'todos', cal: 'MONTH', modo: 'tabla', solo: false, tipo: 'curso', que: '', ...lee('vista2', {}) };
+const guarda = () => pon('vista2', { quien: S.quien, actc: S.actc, modo: S.modo, tipo: S.tipo, que: S.que });
 const vista = () => TAB[location.hash.slice(1)] ? location.hash.slice(1) : 'hoy';
 const cursos = () => [...new Set(H.clases.map(c => c[0]))].sort((a, b) => a - b);
 
@@ -75,14 +76,25 @@ function vHor() { const T = { curso: cursos(), docente: H.docentes, salon: [...n
   return `<section><h2>Horario de ${S.tipo === 'salon' ? 'salón ' : ''}${esc(S.que)}</h2><p>${S.tipo === 'curso' ? dir ? 'Director de curso: ' + esc(dir) : '' : S.tipo === 'docente' ? `${n} horas de clase a la semana` : `${n} de 30 horas ocupadas`}</p><div class="fila"><label>Buscar por<select id="tipo">${opt([['curso', 'Curso'], ['docente', 'Docente'], ['salon', 'Salón'], ['fecha', 'Todos los cursos, por fecha']], S.tipo)}</select></label><label>Elegir<select id="que">${opt(T[S.tipo], S.que)}</select></label></div>
   <div class="scroll"><table><thead><tr><th class="h">Hora</th>${DIA.map(d => `<th>${d}</th>`).join('')}</tr></thead><tbody>${HOR.map((h, i) => `<tr><td class="h">${h[0]}<br>${h[1]}</td>${DIA.map((_, d) => cel(d, i)).join('')}</tr>`).join('')}</tbody></table></div><p class="soft">Horario general publicado por el colegio${H.leido ? ', revisado ' + hace(H.leido) : ''}. Los cambios de cada día están en «Hoy».</p></section>`; }
 
+/* Calendario de Google incrustado: siempre muestra lo último */
+const marco = (modo, alto, t) => navigator.onLine === false ? '<p class="soft">El calendario necesita conexión a internet.</p>' : `<iframe class="cal" title="${t}" style="height:${alto}px" loading="lazy" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(CALENDARIO)}&ctz=America%2FBogota&hl=es&wkst=2&mode=${modo}&showTitle=0&showPrint=0&showCalendars=0&showTz=0&showTabs=0&color=%237a0f22"></iframe>`;
+function vCal() { return `<section><h2>Calendario</h2><div class="fila" role="group" aria-label="Vista">${[['MONTH', 'Mes'], ['WEEK', 'Semana'], ['AGENDA', 'Agenda']].map(([k, t]) => `<button data-a="cal" data-m="${k}" aria-pressed="${S.cal === k}">${t}</button>`).join('')}</div>${marco(S.cal, 640, 'Calendario del colegio')}<p class="soft"><a href="https://calendar.google.com/calendar/u/0/r?cid=${encodeURIComponent(CALENDARIO)}" target="_blank" rel="noopener">Agregar este calendario a mi Google Calendar</a></p></section>`; }
+
+/* Actividades y recursos: los enlaces están en actividades.json; los cursos de cada docente salen del horario */
+function vAct() { if (!ACT) return '<section><h2>Actividades y recursos</h2><p>No se pudieron cargar los enlaces. Revisa tu conexión y vuelve a abrir la app.</p></section>';
+  const c = S.actc = S.actc === 'todos' || cursos().includes(S.actc) ? S.actc : 'todos';
+  const A = ACT.areas.map(a => ({ ...a, l: a.docentes.map(d => { const k = H.clases.filter(x => x[2] === d.nombre && (d.asignatura ? x[3] === d.asignatura : a.asignaturas.includes(x[3]))); return { ...d, mats: d.asignatura ? [d.asignatura] : [...new Set(k.map(x => x[3]))], cs: [...new Set(k.map(x => x[0]))].sort((p, q) => p - q) }; }).filter(d => c === 'todos' || d.cs.includes(c)) })).filter(a => a.l.length);
+  const ficha = (d, col) => { const t = `<strong>${esc(d.nombre)}</strong>${d.mats.length ? `<span>${esc(d.mats.map(NM).join(', '))}</span>` : ''}${d.cs.length && c === 'todos' ? `<span class="cs">${esc(d.cs.join(', '))}</span>` : ''}`; return d.enlace ? `<a class="bl doc" style="background:${col}" href="${esc(d.enlace)}" target="_blank" rel="noopener">${t}</a>` : `<div class="bl doc sin">${t}<span>Sin enlace por ahora</span></div>`; };
+  return `<section><h2>Actividades y recursos</h2><div class="fila"><label>Ver las actividades de<select id="actc">${opt([['todos', 'Todos los cursos'], ...cursos().map(x => [x, 'Curso ' + x])], c)}</select></label></div>${A.map(a => `<h3>${esc(a.area)}</h3><div class="gr ac">${a.l.map(d => ficha(d, a.color)).join('')}</div>`).join('')}<h3>Recursos</h3><div class="enl">${ACT.recursos.map(x => `<a href="${esc(x.enlace)}" target="_blank" rel="noopener">${esc(x.titulo)}</a>`).join('')}</div></section>`; }
+
 function vCol() { const ios = /iPad|iPhone|iPod/.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  return `<section><h2>Colegio Rufino José Cuervo I.E.D.</h2><p>Sede A, jornada tarde<br>Cra 12 #52 - 20 sur, Bogotá<br>Secretaría: <a href="tel:+576017604545">601 7604545</a></p>${app ? '' : `<div class="est"><b>Instala la app en tu celular</b>${instalar ? '<button class="pri" data-a="instala">Instalar</button>' : `<span>${ios ? 'En Safari, toca Compartir y luego «Agregar a inicio».' : 'En Chrome, abre el menú ⋮ y elige «Instalar app» o «Agregar a pantalla principal».'}</span>`}</div>`}${ENLACES.map(([t, l]) => `<h3>${t}</h3><div class="enl">${l.map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`).join('')}</section>`; }
+  return `<section><h2>Colegio Rufino José Cuervo I.E.D.</h2><p>Sede A, jornada tarde<br>Cra 12 #52 - 20 sur, Bogotá<br>Secretaría: <a href="tel:+576017604545">601 7604545</a></p>${app ? '' : `<div class="est"><b>Instala la app en tu celular</b>${instalar ? '<button class="pri" data-a="instala">Instalar</button>' : `<span>${ios ? 'En Safari, toca Compartir y luego «Agregar a inicio».' : 'En Chrome, abre el menú ⋮ y elige «Instalar app» o «Agregar a pantalla principal».'}</span>`}</div>`}<h3>Próximas actividades</h3>${marco('AGENDA', 380, 'Agenda del colegio')}<p><a href="#calendario">Ver el calendario completo</a></p>${ENLACES.map(([t, l]) => `<h3>${t}</h3><div class="enl">${l.map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`).join('')}</section>`; }
 
 function pinta() { if (!H) return; const v = vista(); if (S.quien !== 'todos' && !cursos().includes(S.quien) && !H.docentes.includes(S.quien)) S.quien = 'todos';
   $('nav').innerHTML = Object.keys(TAB).map(k => `<a href="#${k}"${k === v ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${TAB[k]}</a>`).join('');
-  $('v').innerHTML = { hoy: vHoy, horarios: vHor, colegio: vCol }[v](); }
+  $('v').innerHTML = { hoy: vHoy, horarios: vHor, colegio: vCol, calendario: vCal, actividades: vAct }[v](); }
 /* repinta tras una lectura sin cerrar textos abiertos ni quitar el foco */
-const repinta = () => { if (vista() === 'colegio' || $('v').querySelector('details[open]') || /INPUT|SELECT/.test(document.activeElement?.tagName)) return; const y = scrollY; pinta(); scrollTo(0, y); };
+const repinta = () => { if (!['hoy', 'horarios'].includes(vista()) || $('v').querySelector('details[open]') || /INPUT|SELECT/.test(document.activeElement?.tagName)) return; const y = scrollY; pinta(); scrollTo(0, y); };
 
 /* ---- Lectura de la hoja publicada ---- */
 async function texto(u) { const c = new AbortController(), t = setTimeout(() => c.abort(), 40000); try { const r = await fetch(HOJA + u, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw Error(r.status); return await r.text(); } finally { clearTimeout(t); } }
@@ -98,16 +110,16 @@ async function actualiza() { if (leyendo) return; leyendo = true; repinta();
   leyendo = false; repinta(); }
 
 $('v').addEventListener('click', async e => { const t = e.target.closest('[data-a]'); if (!t) return; const d = t.dataset;
-  if (d.a === 'hora') S.h = +d.i; else if (d.a === 'mov') { const f = new Date(S.fd + 'T12:00'); do f.setDate(f.getDate() + +d.i); while (f.getDay() % 6 === 0); S.fd = iso(f); } else if (d.a === 'fd') S.fd = d.f; else if (d.a === 'solo') S.solo = !S.solo; else if (d.a === 'modo') S.modo = S.modo === 'hora' ? 'tabla' : 'hora'; else if (d.a === 'quien') { S.quien = d.q; guarda(); pinta(); return scrollTo(0, 0); } else if (d.a === 'lee') return actualiza(); else if (d.a === 'instala') { instalar?.prompt(); instalar = null; }
+  if (d.a === 'cal') S.cal = d.m; else if (d.a === 'hora') S.h = +d.i; else if (d.a === 'mov') { const f = new Date(S.fd + 'T12:00'); do f.setDate(f.getDate() + +d.i); while (f.getDay() % 6 === 0); S.fd = iso(f); } else if (d.a === 'fd') S.fd = d.f; else if (d.a === 'solo') S.solo = !S.solo; else if (d.a === 'modo') S.modo = S.modo === 'hora' ? 'tabla' : 'hora'; else if (d.a === 'quien') { S.quien = d.q; guarda(); pinta(); return scrollTo(0, 0); } else if (d.a === 'lee') return actualiza(); else if (d.a === 'instala') { instalar?.prompt(); instalar = null; }
   guarda(); pinta(); });
-$('v').addEventListener('change', e => { const { id, value: v } = e.target; if (id === 'fd') { if (!v) return; S.fd = v; } else if (id === 'quien') S.quien = v; else if (id === 'tipo' && v === 'fecha') { S.quien = 'todos'; S.modo = 'tabla'; S.solo = false; guarda(); location.hash = 'hoy'; return; } else if (id === 'tipo') { S.tipo = v; S.que = ''; } else if (id === 'que') S.que = v; else return; guarda(); pinta(); $(id)?.focus(); });
+$('v').addEventListener('change', e => { const { id, value: v } = e.target; if (id === 'fd') { if (!v) return; S.fd = v; } else if (id === 'actc') S.actc = v; else if (id === 'quien') S.quien = v; else if (id === 'tipo' && v === 'fecha') { S.quien = 'todos'; S.modo = 'tabla'; S.solo = false; guarda(); location.hash = 'hoy'; return; } else if (id === 'tipo') { S.tipo = v; S.que = ''; } else if (id === 'que') S.que = v; else return; guarda(); pinta(); $(id)?.focus(); });
 addEventListener('hashchange', () => { pinta(); scrollTo(0, 0); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (vista() === 'colegio') pinta(); });
 let dia = iso();
 document.addEventListener('visibilitychange', () => { if (document.hidden || !H) return; if (dia !== iso()) { if (S.fd === dia) S.fd = iso(); dia = iso(); S.h = horaYa(); pinta(); } if (!lectura || Date.now() - new Date(lectura) > 6e4) actualiza(); });
 setInterval(() => { if (!document.hidden && H) actualiza(); }, CADA * 6e4);
 
-(async () => { const g = lee('general', null); try { H = await (await fetch('horario.json')).json(); } catch { if (g) H = { directores: {} }; }
+(async () => { const g = lee('general', null); try { ACT = await (await fetch('actividades.json')).json(); } catch {} try { H = await (await fetch('horario.json')).json(); } catch { if (g) H = { directores: {} }; }
   if (!H) { $('v').innerHTML = '<section><h2>No se pudo cargar el horario</h2><p>Revisa tu conexión y vuelve a abrir la app.</p></section>'; return; }
   if (g?.clases?.length) Object.assign(H, g); pinta(); actualiza(); })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

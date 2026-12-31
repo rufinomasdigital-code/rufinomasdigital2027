@@ -21,6 +21,10 @@ Google puede tardar unos minutos en publicar los cambios de la hoja.
 
 **Directores de curso:** se editan en `horario.json`, sección `directores`. Ese archivo también guarda la copia del horario que se usa si nunca ha habido conexión con la hoja.
 
+**Actividades y recursos:** los enlaces de cada docente están en `actividades.json`. Para agregar o cambiar uno, se escribe su dirección en `enlace`. Las asignaturas y los cursos salen solos del horario, así que el nombre debe estar igual que en la hoja.
+
+**Calendario:** la app muestra el calendario de Google «CRONOGRAMA RUFINO sede A JT», que debe ser público. Los eventos se cambian en Google Calendar.
+
 **Enlaces y colores de asignaturas:** están al comienzo de `app.js`. Los colores de la página están al comienzo de `estilos.css`.
 
 Al cambiar archivos de la app, sube el número de `VERSION` en `sw.js`.
