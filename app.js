@@ -27,7 +27,7 @@ const hace = t => { if (!t) return ''; const m = Math.round((Date.now() - new Da
 let H, NOVS = lee('nov', {}), lectura = lee('lectura', null), leyendo = false, falla = false, instalar = null, ACT = null;
 const S = { fd: iso(), h: horaYa(), quien: 'todos', actc: 'todos', cal: 'MONTH', modo: 'tabla', solo: false, tipo: 'curso', que: '', ...lee('vista2', {}) };
 const guarda = () => pon('vista2', { quien: S.quien, actc: S.actc, modo: S.modo, tipo: S.tipo, que: S.que });
-const vista = () => TAB[location.hash.slice(1)] ? location.hash.slice(1) : 'hoy';
+const vista = () => { const v = location.hash.slice(1); return TAB[v] || v === 'cuenta' ? v : 'hoy'; };
 const cursos = () => [...new Set(H.clases.map(c => c[0]))].sort((a, b) => a - b);
 
 function jornada(f) { const w = sem(f), n = NOVS[f], l = []; if (w < 0) return { w, n, l }; const hay = n && !n.especial;
@@ -88,11 +88,13 @@ function vAct() { if (!ACT) return '<section><h2>Actividades y recursos</h2><p>N
   return `<section><h2>Actividades y recursos</h2><div class="fila"><label>Ver las actividades de<select id="actc">${opt([['todos', 'Todos los cursos'], ...cursos().map(x => [x, 'Curso ' + x])], c)}</select></label></div>${A.map(a => `<h3>${esc(a.area)}</h3><div class="gr ac">${a.l.map(d => ficha(d, a.color)).join('')}</div>`).join('')}<h3>Recursos</h3><div class="enl">${ACT.recursos.map(x => `<a href="${esc(x.enlace)}" target="_blank" rel="noopener">${esc(x.titulo)}</a>`).join('')}</div></section>`; }
 
 function vCol() { const ios = /iPad|iPhone|iPod/.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  return `<section><h2>Colegio Rufino José Cuervo I.E.D.</h2><p>Sede A, jornada tarde<br>Cra 12 #52 - 20 sur, Bogotá<br>Secretaría: <a href="tel:+576017604545">601 7604545</a></p>${app ? '' : `<div class="est"><b>Instala la app en tu celular</b>${instalar ? '<button class="pri" data-a="instala">Instalar</button>' : `<span>${ios ? 'En Safari, toca Compartir y luego «Agregar a inicio».' : 'En Chrome, abre el menú ⋮ y elige «Instalar app» o «Agregar a pantalla principal».'}</span>`}</div>`}<h3>Próximas actividades</h3>${marco('AGENDA', 380, 'Agenda del colegio')}<p><a href="#calendario">Ver el calendario completo</a></p>${ENLACES.map(([t, l]) => `<h3>${t}</h3><div class="enl">${l.map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`).join('')}</section>`; }
+  return `<section><h2>Colegio Rufino José Cuervo I.E.D.</h2><p>Sede A, jornada tarde<br>Cra 12 #52 - 20 sur, Bogotá<br>Secretaría: <a href="tel:+576017604545">601 7604545</a></p>${app ? '' : `<div class="est"><b>Instala la app en tu celular</b>${instalar ? '<button class="pri" data-a="instala">Instalar</button>' : `<span>${ios ? 'En Safari, toca Compartir y luego «Agregar a inicio».' : 'En Chrome, abre el menú ⋮ y elige «Instalar app» o «Agregar a pantalla principal».'}</span>`}</div>`}<div id="c-push"></div><h3>Próximas actividades</h3>${marco('AGENDA', 380, 'Agenda del colegio')}<p><a href="#calendario">Ver el calendario completo</a></p>${ENLACES.map(([t, l]) => `<h3>${t}</h3><div class="enl">${l.map(([a, u]) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`).join('')}</section>`; }
 
 function pinta() { if (!H) return; const v = vista(); if (S.quien !== 'todos' && !cursos().includes(S.quien) && !H.docentes.includes(S.quien)) S.quien = 'todos';
   $('nav').innerHTML = Object.keys(TAB).map(k => `<a href="#${k}"${k === v ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${TAB[k]}</a>`).join('');
-  $('v').innerHTML = { hoy: vHoy, horarios: vHor, colegio: vCol, calendario: vCal, actividades: vAct }[v](); }
+  $('cuenta')?.toggleAttribute('aria-current', v === 'cuenta');
+  if (v === 'cuenta') return window.CUENTA?.pinta();
+  $('v').innerHTML = { hoy: vHoy, horarios: vHor, colegio: vCol, calendario: vCal, actividades: vAct }[v](); if (v === 'colegio') window.CUENTA?.tarjeta(); }
 /* repinta tras una lectura sin cerrar textos abiertos ni quitar el foco */
 const repinta = () => { if (!['hoy', 'horarios'].includes(vista()) || $('v').querySelector('details[open]') || /INPUT|SELECT/.test(document.activeElement?.tagName)) return; const y = scrollY; pinta(); scrollTo(0, y); };
 
@@ -121,6 +123,7 @@ setInterval(() => { if (!document.hidden && H) actualiza(); }, CADA * 6e4);
 
 (async () => { const g = lee('general', null); try { ACT = await (await fetch('actividades.json')).json(); } catch {} try { H = await (await fetch('horario.json')).json(); } catch { if (g) H = { directores: {} }; }
   if (!H) { $('v').innerHTML = '<section><h2>No se pudo cargar el horario</h2><p>Revisa tu conexión y vuelve a abrir la app.</p></section>'; return; }
-  if (g?.clases?.length) Object.assign(H, g); pinta(); actualiza(); })();
+  if (g?.clases?.length) Object.assign(H, g); pinta(); window.CUENTA?.lista(); actualiza(); })();
+window.RMD = { esc, opt, iso, fd, HOR, NM, sem, jornada, cursos, vista, guarda, S, H: () => H }; // lo que usa cuenta.js
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

@@ -32,3 +32,22 @@ Al cambiar archivos de la app, sube el número de `VERSION` en `sw.js`.
 ## Privacidad
 
 Este repositorio es **público**. Nunca subas nombres de estudiantes, asistencia, notas, teléfonos personales ni fotografías de menores. Esa información necesita un sistema con acceso por cuenta.
+
+## Ingreso, asistencia, citaciones y refrigerios
+
+Los datos personales **no están en este repositorio**: viven en una hoja de cálculo privada y los entrega `servidor/Codigo.gs` según el perfil de quien ingresa.
+
+1. Sube la hoja a Google Drive, ábrela y usa **Archivo > Guardar como Hojas de cálculo de Google**.
+2. En esa copia: **Extensiones > Apps Script**. Borra lo que haya, pega `servidor/Codigo.gs` y guarda.
+3. Elige la función `instalar`, pulsa **Ejecutar** y acepta los permisos.
+4. **Implementar > Nueva implementación > Aplicación web**. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier usuario**.
+5. Copia la URL que termina en `/exec` y pégala en `config.js`.
+
+Si cambias el código: **Implementar > Administrar implementaciones > editar > Nueva versión**. Así se conserva la misma URL.
+
+Reglas:
+
+- La hoja no se comparte ni se publica en la web. Solo la abre quien la administra.
+- Nunca subir aquí nombres de estudiantes, documentos, teléfonos ni claves.
+- Antes de usar datos reales: borrar los de prueba, generar claves nuevas y usar «Proteger claves» en el menú de la hoja.
+- El aviso de refrigerios suena con tres toques de triángulo si la app está abierta. Con la app cerrada llega una notificación con el sonido del celular.
